@@ -21,4 +21,5 @@ runApplication decomposePar -force
 runParallel simpleFoam
 runApplication reconstructPar -latestTime
 rm -rf processor*
+postProcess -func writeCellCentres
 python3 residualPlot.py

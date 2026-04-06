@@ -5,7 +5,7 @@ atmospheric:
   u_star: 0.25
   z0: 0.0
   h_bl: 1500.0
-  wind_dir_met: 225.0
+  wind_dir_met: null
   # Optional (null means auto/unused by package defaults)
   U_ref: null
   z_ref: null
@@ -38,7 +38,8 @@ openfoam:
   boundary_conditions:
     U:
       outlet:
-        type: zeroGradient
+        type: pressureInletOutletVelocity
+        value: "uniform (0 0 0)"
       ground:
         type: noSlip
       sky:
@@ -62,3 +63,15 @@ openfoam:
     nut:
       sky:
         type: slip
+    p:
+      inlet:
+        type: zeroGradient
+      outlet:
+        type: fixedValue
+        value: "uniform 0"
+      ground:
+        type: zeroGradient
+      sky:
+        type: zeroGradient
+      sides:
+        type: zeroGradient

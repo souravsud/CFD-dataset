@@ -22,4 +22,7 @@ Data_test/
 *.dat
 
 grid_independence_benchmark/
+grid_independence/
+openFoamCases/
 parallelisation_benchmark
+Data_backup/

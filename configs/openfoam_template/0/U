@@ -31,6 +31,9 @@ boundaryField
     {{ patches.outlet }}
     {
         type            {{ bc_U.outlet.type }};
+        {% if bc_U.outlet.value %}
+        value           {{ bc_U.outlet.value }};
+        {% endif %}
     }
     
     {{ patches.ground }}

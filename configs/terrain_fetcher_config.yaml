@@ -7,8 +7,8 @@ area_or_point: Point
 side_km: 50.0
 
 roughness_map: true
-worldcover_version: v20
-worldcover_year: 2021
+worldcover_version: v100
+worldcover_year: 2020
 land_cover_table: GWA4
 
 save_raw_files: true

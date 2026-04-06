@@ -1,4 +1,4 @@
-name: sample_generator
+name: cfd_dataset
 channels:
   - conda-forge
   - defaults

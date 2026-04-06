@@ -84,7 +84,7 @@ def main():
                 results.append((i, None, None))
                 continue
 
-            dem_file, roughness_file = download_raster_data(
+            dem_file, roughness_file, displacement_file = download_raster_data(
                                                             lat=lat,
                                                             lon=lon,
                                                             index=i,

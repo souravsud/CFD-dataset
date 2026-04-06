@@ -1,12 +1,13 @@
 /*--------------------------------*- C++ -*----------------------------------*\
-  =========                 |
-  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
-   \\    /   O peration     | Website:  https://www.openfoam.com
-    \\  /    A nd           | Version:  2506
-     \\/     M anipulation  |
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  {{ foam_version }}                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
 FoamFile
 {
+    version     {{ version }};
     format      ascii;
     class       volScalarField;
     object      p;
@@ -21,21 +22,38 @@ internalField   uniform $pressure;
 
 boundaryField
 {
-    inlet
+    {{ patches.inlet }}
     {
-        type            zeroGradient;
-    }
-    outlet
-    {
-        type    fixedValue;
-        value   uniform 0;
-    }
-    ground
-    {
-        type            zeroGradient;
+        type            {{ bc_p.inlet.type }};
     }
 
-    #include "include/sideAndTopPatches"
+    {{ patches.outlet }}
+    {
+        type            {{ bc_p.outlet.type }};
+        {% if bc_p.outlet.value is defined and bc_p.outlet.value %}
+        value           {{ bc_p.outlet.value }};
+        {% endif %}
+    }
+
+    {{ patches.ground }}
+    {
+        type            {{ bc_p.ground.type }};
+    }
+
+    {{ patches.sky }}
+    {
+        type            {{ bc_p.sky.type }};
+    }
+
+    {{ patches.sides }}
+    {
+        type            {{ bc_p.sides.type }};
+    }
+
+    "proc.*"
+    {
+        type            processor;
+    }
 }
 
 // ************************************************************************* //
