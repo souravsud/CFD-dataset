@@ -1,0 +1,5 @@
+job_threshold: 15          # max concurrent cluster jobs at any time
+low_water_mark: 5          # set up more case dirs when unmeshed queue drops below this
+setup_batch: 10            # case dirs to create per loop iteration
+mesh_batch: 8              # cases to mesh per loop pass
+check_interval_seconds: 60 # sleep between loop iterations
