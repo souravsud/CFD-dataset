@@ -2,13 +2,11 @@
 # Keys map to abl_bc_generator.config dataclasses.
 
 atmospheric:
-  u_star: 0.25
-  z0: 0.0
-  h_bl: 1500.0
-  wind_dir_met: null
-  # Optional (null means auto/unused by package defaults)
-  U_ref: null
-  z_ref: null
+  u_star: 0.607
+  z0: 0.03
+  h_bl: 0
+  # Meteorological wind direction in degrees; must be numeric for ABL generation.
+  wind_dir_met: 210
 
 turbulence:
   Cmu: 0.033

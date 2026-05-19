@@ -12,5 +12,5 @@ worldcover_year: 2020
 land_cover_table: GWA4
 
 save_raw_files: true
-verbose: true
-show_plots: false
+verbose: false
+show_plots: true

@@ -100,7 +100,7 @@ def main():
             directions = generate_directions(SECTORS)
             for direction in directions:
                 mesh_config["terrain_config"].rotation_deg = direction
-                inletBC_config.flow_dir_deg = direction
+                inletBC_config.atmospheric.wind_dir_met = float(direction)
                 
                 subdir = f"rotatedTerrain_{direction:03d}_deg"
                 path = os.path.join(download_path, subdir)

@@ -2,13 +2,13 @@
 # Edit this file instead of changing hardcoded values in Python files.
 
 cluster:
-  host: your-cluster-hostname
-  remote_base_path: /path/to/remote/cfd_data
+  host: deucalion
+  remote_base_path:  /projects/F202511947CPCAA2/cfd_setupTests
 
 paths:
   template_path: ./configs/openfoam_template
-  input_dir: /path/to/downloads
-  output_dir: /path/to/openFoamCases
+  input_dir: /mnt/d/CFD_dataset/Data/downloads
+  output_dir: /mnt/d/CFD_dataset/Data
 
 input_format:
   metadata_filename: pipeline_metadata.json
@@ -18,25 +18,25 @@ input_format:
     - name: rotation_degree
       prefix: rotatedTerrain_
       suffix: _deg
-  case_name_template: "case_{case_num:03d}_{terrain_index}_{rotation_degree:03d}deg"
+  case_name_template: "case_{case_num:05d}_terrain_{terrain_index}_{rotation_degree:03d}deg"
 
 openfoam:
-  end_time: 20000
+  end_time: 15000
   write_interval: 5000
   run_stage_mesh: mesh
 
 hpc:
-  account: your-hpc-account
-  partition: your-partition
+  account: f202511947cpcaa2x
+  partition: normal-x86
   nodes: 1
   ntasks: 128
   walltime: "10:00:00"
-  openfoam_version: your-openfoam-module
-  email_id: your-email@example.com
+  openfoam_version: v2506-foss-2025a
+  email_id: souravssudhakaran@gmail.com
   email_type: FAIL
 
 parallel:
-  mesh_workers: 4
+  mesh_workers: 2
   fetch_workers: 2
 
 timeouts:

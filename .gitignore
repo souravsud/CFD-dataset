@@ -1,3 +1,11 @@
+# Runtime state (generated, not for version control)
+state/pipeline.db
+state/pipeline_registry.csv
+
+# Claude Code
+CLAUDE.md
+.claude
+
 # Operating System Files
 .DS_Store
 Thumbs.db
@@ -24,5 +32,9 @@ Data_test/
 grid_independence_benchmark/
 grid_independence/
 openFoamCases/
+openFoamCases
 parallelisation_benchmark
 Data_backup/
+Data/
+Data
+test/
