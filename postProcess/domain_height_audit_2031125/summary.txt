@@ -1,0 +1,108 @@
+Domain-ceiling bug audit   base domain_height = 5000.0 m
+cases found: 1349   parsed: 1349   errors: 0
+affected (|excess| > 1 m): 381 (28.2%)
+terrains: 676   terrains with >=1 affected case: 381
+
+Root-cause check: excess == sum of earlier rotations' min elevations (same terrain)
+  cases NOT explained by that rule: 164
+    case_00824_terrain_0415_N41_856_E113_942_341deg  excess=1378.4  unexplained=1378.4
+    case_00828_terrain_0417_N38_144_E112_120_248deg  excess=1048.6  unexplained=1048.6
+    case_01322_terrain_0663_N39_084_W002_427_247deg  excess=709.0  unexplained=709.0
+    case_00309_terrain_0156_N48_954_E011_495_000deg  excess=345.4  unexplained=345.4
+    case_00253_terrain_0127_N22_305_E070_803_000deg  excess=64.5  unexplained=64.5
+    case_01043_terrain_0521_N31_649_E114_065_000deg  excess=47.0  unexplained=47.0
+    case_00714_terrain_0360_N47_333_W070_828_286deg  excess=0.0  unexplained=-87.2
+    case_00060_terrain_0030_N43_268_W007_922_279deg  excess=0.0  unexplained=-29.2
+    case_00598_terrain_0301_N51_301_E010_913_216deg  excess=0.0  unexplained=-118.1
+    case_00388_terrain_0195_N37_376_W008_089_252deg  excess=0.0  unexplained=-98.1
+    case_00592_terrain_0298_N24_535_E103_764_187deg  excess=0.0  unexplained=-1175.4
+    case_00350_terrain_0176_N27_078_E104_122_259deg  excess=0.0  unexplained=-1628.9
+    case_00734_terrain_0370_N51_173_E011_356_295deg  excess=0.0  unexplained=-110.5
+    case_00662_terrain_0334_N39_909_W008_046_239deg  excess=0.0  unexplained=-129.8
+    case_00098_terrain_0049_N27_418_E113_354_271deg  excess=0.0  unexplained=-48.9
+    case_00782_terrain_0394_N36_135_W084_358_207deg  excess=0.0  unexplained=-225.8
+    case_00758_terrain_0382_N49_455_E008_843_354deg  excess=0.0  unexplained=-94.4
+    case_00646_terrain_0326_N35_028_W118_271_230deg  excess=0.0  unexplained=-714.2
+    case_00362_terrain_0182_N25_534_E112_651_279deg  excess=0.0  unexplained=-221.5
+    case_00656_terrain_0331_N42_977_W075_760_247deg  excess=0.0  unexplained=-114.9
+  checkMesh zmax available for 1349 cases; zmax != metadata domain_height in 0
+
+By rotation order within terrain (0 = first rotation generated):
+  order 0: 676 cases, 6 affected; excess_m n=6 mean=598.8 median=527.2 p90=1213 p99=1362 max=1378
+  order 1: 673 cases, 375 affected; excess_m n=375 mean=412.6 median=200 p90=1165 p99=2174 max=2825
+
+Affected cases:
+  excess [m]           n=381 mean=415.5 median=207 p90=1174 p99=2168 max=2825
+  D_actual/D_intended  n=381 mean=1.07 median=1.04 p90=1.19 p99=1.304 max=1.361
+  first layer actual [m] (intended 4.08 + min_elev/1225) n=381 mean=4.759 median=4.41 p90=5.968 p99=7.595 max=8.696
+  bottom-region dz at mean terrain, actual [m]  n=381 mean=4.187 median=4.035 p90=4.816 p99=5.559 max=6.179
+  ratio >= 1.05:   164 cases (12.2% of all)
+  ratio >= 1.1 :    96 cases (7.1% of all)
+  ratio >= 1.2 :    33 cases (2.4% of all)
+  ratio >= 1.3 :     5 cases (0.4% of all)
+  ratio >= 1.5 :     0 cases (0.0% of all)
+  ratio >= 1.75:     0 cases (0.0% of all)
+  ratio >= 2.0 :     0 cases (0.0% of all)
+  excess >=  250 m:   169 cases
+  excess >=  500 m:   108 cases
+  excess >= 1000 m:    55 cases
+  excess >= 1500 m:    15 cases
+  excess >= 2000 m:     6 cases
+  excess >= 3000 m:     0 cases
+
+Solver status of affected cases:
+  converged: 208/381
+  solver_ended: 379/381
+
+Top 50 worst cases by D_actual/D_intended:
+  case                                                      min_z    D_int    D_act  excess  ratio f_int f_act  dz_mean  conv latest
+  case_01270_terrain_0634_N37_116_E097_350_326deg            2827     7827    10652    2825  1.361  6.39  8.70     6.18 False 15000
+  case_00952_terrain_0474_N37_194_E095_324_183deg            2678     7678    10356    2678  1.349  6.27  8.45     6.02 False 15000
+  case_01142_terrain_0570_S22_166_W068_594_209deg            2550     7550    10066    2516  1.333  6.16  8.22     5.70 False 15000
+  case_00935_terrain_0462_N27_500_E101_388_264deg            2206     7206     9451    2244  1.311  5.88  7.71     5.49  True 7952
+  case_01356_terrain_0681_N34_103_W108_908_260deg            2118     7118     9267    2149  1.302  5.81  7.57     5.55 False 15000
+  case_00242_terrain_0121_N21_866_W101_590_252deg            2119     7119     9238    2119  1.298  5.81  7.54     5.61 False 15000
+  case_00202_terrain_0101_N41_137_W105_029_189deg            1829     6829     8677    1847  1.271  5.57  7.08     5.32 False 15000
+  case_00458_terrain_0231_N34_489_W105_969_250deg            1839     6839     8678    1839  1.269  5.58  7.08     5.40 False 15000
+  case_00370_terrain_0186_N34_810_W105_740_236deg            1851     6851     8692    1841  1.269  5.59  7.10     5.37 False 15000
+  case_00948_terrain_0472_N25_296_E101_422_245deg            1751     6751     8502    1751  1.259  5.51  6.94     5.16  True 7320
+  case_00616_terrain_0311_N36_628_E105_175_326deg            1661     6661     8366    1704  1.256  5.44  6.83     5.00 False 15000
+  case_00896_terrain_0447_N41_810_E097_029_212deg            1667     6667     8334    1667  1.250  5.44  6.80     5.24 False 15000
+  case_01224_terrain_0611_N34_257_W105_332_187deg            1631     6631     8274    1643  1.248  5.41  6.75     5.15 False 15000
+  case_00622_terrain_0314_N34_815_W105_081_356deg            1533     6533     8081    1549  1.237  5.33  6.60     5.10 False 15000
+  case_01288_terrain_0646_N42_684_W105_878_292deg            1520     6520     8044    1524  1.234  5.32  6.57     4.87 False 15000
+  case_00870_terrain_0434_N41_745_E109_636_347deg            1516     6516     8004    1488  1.228  5.32  6.53     5.11 False 15000
+  case_00222_terrain_0111_N38_598_W112_899_292deg            1473     6473     7949    1476  1.228  5.28  6.49     5.06  True 7993
+  case_01006_terrain_0502_N41_143_E112_623_342deg            1486     6486     7956    1469  1.226  5.30  6.49     4.89  True 7680
+  case_01096_terrain_0547_N34_989_E106_187_268deg            1510     6510     7972    1463  1.225  5.31  6.51     4.90 False 15000
+  case_01052_terrain_0525_N42_904_W105_320_202deg            1423     6423     7864    1441  1.224  5.24  6.42     5.05 False 15000
+  case_01274_terrain_0636_N41_434_E107_001_224deg            1447     6447     7865    1417  1.220  5.26  6.42     4.93 False 15000
+  case_01304_terrain_0654_N41_333_E115_267_191deg            1394     6394     7794    1400  1.219  5.22  6.36     4.97 False 15000
+  case_01160_terrain_0579_N41_792_E111_958_333deg            1395     6395     7791    1396  1.218  5.22  6.36     5.02 False 7811
+  case_00860_terrain_0429_N37_398_E107_794_248deg            1391     6391     7782    1391  1.218  5.22  6.35     4.93 False 15000
+  case_00824_terrain_0415_N41_856_E113_942_341deg            1378     6378     7756    1378  1.216  5.21  6.33     5.01 False 15000
+  case_00392_terrain_0197_N37_297_E108_450_358deg            1377     6377     7753    1376  1.216  5.21  6.33     4.94 False 15000
+  case_00032_terrain_0016_N41_941_E115_405_312deg            1387     6387     7760    1373  1.215  5.21  6.33     4.99 False 15000
+  case_00970_terrain_0483_N41_456_E113_195_250deg            1368     6368     7726    1358  1.213  5.20  6.31     5.00 False 15000
+  case_00652_terrain_0329_N37_772_E107_513_303deg            1294     6294     7593    1299  1.206  5.14  6.20     4.99  True 7915
+  case_01298_terrain_0651_N42_739_W112_749_261deg            1291     6291     7582    1291  1.205  5.14  6.19     4.88 False 15000
+  case_00324_terrain_0163_N42_192_E115_944_246deg            1281     6281     7563    1282  1.204  5.13  6.17     4.95 False 15000
+  case_00126_terrain_0063_N42_067_E114_492_247deg            1275     6275     7538    1263  1.201  5.12  6.15     4.88 False 15000
+  case_01232_terrain_0615_N37_310_E105_961_299deg            1234     6234     7484    1250  1.200  5.09  6.11     4.82 False 15000
+  case_01058_terrain_0528_N41_988_E107_924_298deg            1228     6228     7461    1232  1.198  5.08  6.09     4.89 False 15000
+  case_00170_terrain_0085_N43_765_E091_219_327deg            1275     6275     7504    1230  1.196  5.12  6.13     4.75 False 15000
+  case_00230_terrain_0115_N37_449_E106_403_229deg            1224     6224     7443    1219  1.196  5.08  6.08     4.85  True 8701
+  case_01124_terrain_0561_N41_908_E110_625_253deg            1214     6214     7406    1192  1.192  5.07  6.05     4.85  True 7833
+  case_01348_terrain_0676_S31_729_E023_184_250deg            1131     6131     7305    1174  1.191  5.00  5.96     4.78 False 15000
+  case_00002_terrain_0001_S30_735_E023_866_355deg            1176     6176     7352    1176  1.190  5.04  6.00     4.86 False 20000
+  case_01078_terrain_0538_N39_412_E111_853_245deg            1110     6110     7260    1150  1.188  4.99  5.93     4.60 False 15000
+  case_00756_terrain_0381_N37_760_W102_565_253deg            1141     6141     7292    1151  1.187  5.01  5.95     4.82  True 8048
+  case_00902_terrain_0450_N40_438_E113_104_291deg            1158     6158     7310    1152  1.187  5.03  5.97     4.82 False 15000
+  case_00882_terrain_0440_N41_342_E115_865_254deg            1113     6113     7256    1143  1.187  4.99  5.92     4.54 False 15000
+  case_01184_terrain_0591_N37_981_E105_859_203deg            1123     6123     7246    1122  1.183  5.00  5.92     4.80 False 15000
+  case_00036_terrain_0018_N46_266_W109_495_290deg            1108     6108     7222    1114  1.182  4.99  5.90     4.77 False 15000
+  case_00246_terrain_0123_N45_250_E090_435_279deg            1173     6173     7286    1112  1.180  5.04  5.95     4.68 False 15000
+  case_00634_terrain_0320_N47_723_W111_965_200deg            1094     6094     7181    1087  1.178  4.97  5.86     4.80  True 8095
+  case_00010_terrain_0005_N37_509_E109_181_249deg            1073     6073     7150    1077  1.177  4.96  5.84     4.65 False 20000
+  case_01334_terrain_0669_N43_550_E087_950_229deg            1074     6074     7149    1074  1.177  4.96  5.84     4.67 False 15000
+  case_01206_terrain_0602_N26_530_E105_940_208deg             989     5989     7042    1053  1.176  4.89  5.75     4.49 False 15000

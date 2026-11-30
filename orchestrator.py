@@ -339,6 +339,7 @@ def run_loop(
                             generator.copy_and_submit(case_path)
                         except Exception as exc:
                             _log(f"    ✗ {exc}")
+                slots -= len(ready)
 
         # ── 3. Mesh pending case dirs ──────────────────────────────────────────
         unmeshed = generator.list_cases_by_status(mesh_status=MeshStatus.NOT_RUN)
@@ -350,6 +351,19 @@ def run_loop(
             else:
                 for p in batch:
                     _log(f"  [dry-run] would mesh {Path(p).name}")
+
+        # ── 3b. Immediately submit newly-meshed cases into remaining slots ─────
+        if slots > 0:
+            newly_ready = generator.list_ready_cases()[:slots]
+            if newly_ready:
+                _log(f"Submitting {len(newly_ready)} newly-meshed case(s)…")
+                for case_path in newly_ready:
+                    _log(f"  → {Path(case_path).name}")
+                    if not dry_run:
+                        try:
+                            generator.copy_and_submit(case_path)
+                        except Exception as exc:
+                            _log(f"    ✗ {exc}")
 
         # ── 4. Set up new case dirs when the queue runs low ───────────────────
         unmeshed_now = generator.list_cases_by_status(mesh_status=MeshStatus.NOT_RUN)

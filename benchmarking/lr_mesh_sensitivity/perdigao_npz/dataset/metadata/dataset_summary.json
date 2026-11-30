@@ -1,0 +1,21 @@
+{
+  "generated": "2026-10-19T15:34:56.935614",
+  "format": "npz (maps.npz + fields.npz per case)",
+  "total_cases": 3,
+  "failed": 0,
+  "converged": 3,
+  "not_converged": 0,
+  "total_size_gb": 0.01,
+  "grid_dimensions": {
+    "unique_grids": [
+      [
+        75,
+        75,
+        48
+      ]
+    ],
+    "uniform": true
+  },
+  "failure_reasons": {},
+  "avg_processing_time_s": 1.9
+}

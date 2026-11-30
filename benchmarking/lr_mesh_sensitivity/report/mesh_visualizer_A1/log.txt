@@ -1,0 +1,19 @@
+/home/sourav/1_CFD_Dataset/terrain_following_mesh_generator/mesh_visualizer.py:365: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Generating mesh coordinates...
+Creating blockMesh spacing with 3 regions, total cells: 115
+Creating blockMesh spacing with 3 regions, total cells: 115
+Creating blockMesh spacing with 2 regions, total cells: 76
+
+Mesh Statistics:
+  Domain: 30.0 x 30.0 x 5000 m
+  Ground height: 200 m
+  Grid: 116 x 116 x 76
+  X cells: min=119.99m, max=1367.89m, ratio=11.40
+  Y cells: min=119.99m, max=1367.89m, ratio=11.40
+  Z cells: min=3.84m, max=868.21m, ratio=226.10
+  Total cell count = 1.0M cells
+
+Plots saved:
+  report/mesh_visualizer_A1/mesh_slices.png
+  report/mesh_visualizer_A1/mesh_spacing.png

@@ -1,0 +1,8 @@
+# LR (4x) orchestrator settings (used by orchestrator_lr.py).
+# Tuned to keep 25 cluster slots full: LR jobs take ~10-45 min, local set-up +
+# mesh + upload ~30 s/case with 6 mesh workers.
+job_threshold: 25          # max concurrent cluster jobs at any time
+low_water_mark: 10         # set up more case dirs when unmeshed queue drops below this
+setup_batch: 25            # case dirs to create per loop iteration
+mesh_batch: 25             # cases to mesh per loop pass
+check_interval_seconds: 120 # sleep between loop iterations

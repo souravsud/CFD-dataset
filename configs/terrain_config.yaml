@@ -32,12 +32,8 @@ boundary:
   aoi_fraction: 0.3
   boundary_mode: directional
   flat_boundary_thickness_fraction: 0.08
-  enabled_boundaries: [east, west]
-  smoothing_method: mean
-  kernel_progression: exponential
-  base_kernel_size: 4
-  progression_rate: 36
-  boundary_flatness_mode: blend_target
+  enabled_boundaries: [west, east]
+  clamp_target: true
   
 visualization:
   create_plots: true

@@ -1,0 +1,56 @@
+# LR (4x, 120 m AoI) terrain/mesh config. Same as the HR terrain_config.yaml except:
+#  - grid: A1 (116 vertices = 20 | 75 | 20 cells; AoI 120 m). Exact fractions 20/115, 75/115 and
+#          1/11.4 as in make_variants.py: the rounded 0.17391/0.65217 fail terrain_mesh's sum-to-1 check.
+#  - mesh: B2 vertical (61 levels = 1 terrain-normal + 34 bottom @x1.0205 + 26 top,
+#          top expansion solved for a continuous size at the interface; make_variants.py B2)
+#  - terrain sampling: Gaussian sigma ~ 120 m box average (in raster px); roughness is
+#    smoothed in log space (local geometric mean of z0; needs terrain_mesh lr-patches)
+#  - boundary: generateInputs_lr.py replaces this block with boundary_treatment: legacy
+#    and the HR partner's 1.0.0 settings for run-list rows with old_boundary=1
+#  - ceiling: per case, generateInputs_lr.py sets mesh.domain_height_override = HR partner's
+#    domain_height_m and mesh.first_cell_height = 0.04*H/49 (needs terrain_mesh lr-patches);
+#    adjust_ceiling_for_terrain is off.
+terrain:
+  center_lat: null
+  center_lon: null
+  crop_size_km: 30
+  rotation_deg: null
+  smoothing_sigma: 1.2
+  roughness_smoothing_sigma: 4.0
+  roughness_smoothing_space: log
+  center_coordinates: false
+
+grid:
+  nx: 116
+  ny: 116
+  x_grading:
+    - [0.35, 0.17391304347826086, 0.08771929824561403]
+    - [0.30, 0.6521739130434783, 1.0]
+    - [0.35, 0.17391304347826086, 11.4]
+  y_grading:
+    - [0.35, 0.17391304347826086, 0.08771929824561403]
+    - [0.30, 0.6521739130434783, 1.0]
+    - [0.35, 0.17391304347826086, 11.4]
+
+mesh:
+  domain_height: 5000.0
+  total_z_cells: 61
+  terrain_normal_first_layer: true
+  adjust_ceiling_for_terrain: false
+  z_grading:
+    - [0.04, 0.5737704918032787, 1.991965993853531]
+    - [0.96, 0.4262295081967213, 101.37976598033259]
+
+boundary:
+  aoi_fraction: 0.3
+  boundary_mode: directional
+  flat_boundary_thickness_fraction: 0.08
+  enabled_boundaries: [west, east]
+  clamp_target: true
+
+visualization:
+  create_plots: true
+  show_grid_lines: true
+  save_high_res: true
+  plot_format: png
+  dpi: 150

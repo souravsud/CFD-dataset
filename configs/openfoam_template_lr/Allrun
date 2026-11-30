@@ -1,0 +1,46 @@
+#!/bin/sh
+
+cd "$(dirname "$0")" || exit 1
+
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+set -e
+
+export WM_NPROCS=${SLURM_NTASKS:-1}
+
+RUN_STAGE=${RUN_STAGE:-solve}
+
+if [ "$RUN_STAGE" = "mesh" ]; then
+    runApplication blockMesh
+    runApplication checkMesh
+    exit 0
+fi
+
+# ---- SOLVE STAGE ----
+
+# runApplication skips any step whose log.* already exists. A Slurm requeue
+# (e.g. after NODE_FAIL) restarts this script in a case that still has the
+# killed run's logs, so the solve would be skipped. log.simpleFoam only counts
+# as done if the last "Time = N" it printed was written as time dir N (in the
+# case or processor0); otherwise the old solve logs are moved aside and the
+# solve starts over.
+solver_done() {
+    [ -f log.simpleFoam ] || return 1
+    t=$(awk '/^Time = /{t=$3} END{print t}' log.simpleFoam)
+    [ -n "$t" ] && { [ -d "$t" ] || [ -d "processor0/$t" ]; }
+}
+
+if [ -f log.simpleFoam ] && ! solver_done; then
+    stale="_stale_run_$(date +%Y%m%d_%H%M%S)"
+    mkdir -p "$stale"
+    for f in log.decomposePar log.simpleFoam log.reconstructPar; do
+        if [ -f "$f" ]; then mv "$f" "$stale/"; fi
+    done
+    echo "Incomplete earlier solve: logs moved to $stale, solving again"
+fi
+
+runApplication decomposePar -force
+runParallel simpleFoam
+runApplication reconstructPar -latestTime
+rm -rf processor*
+postProcess -func writeCellCentres
+python3 residualPlot.py

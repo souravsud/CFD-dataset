@@ -281,24 +281,25 @@ def load_surface_maps(case_path, i_start, i_end, j_start, j_end):
     if os.path.exists(terrain_npz):
         d = np.load(terrain_npz)
         if 'elevation_cc' in d:
-            # New format: cell-centre arrays (360×360), crop directly
-            dem_full = d['elevation_cc']   # (ny-1, nx-1) = (360, 360)
+            # New format: cell-centre arrays, shape (ny-1, nx-1) = (j, i) order.
+            # Transpose to (i, j) to match the CFD grid axis convention.
+            dem_full = d['elevation_cc']
             x_full = d['x_cc']
             y_full = d['y_cc']
-            dem = dem_full[j_start:j_end, i_start:i_end].astype(np.float32)
-            x_cc_crop = x_full[j_start:j_end, i_start:i_end]
-            y_cc_crop = y_full[j_start:j_end, i_start:i_end]
+            dem = dem_full[j_start:j_end, i_start:i_end].T.astype(np.float32)
+            x_cc_crop = x_full[j_start:j_end, i_start:i_end].T
+            y_cc_crop = y_full[j_start:j_end, i_start:i_end].T
         else:
-            # Old format: vertex arrays (361×361), average to cell centres
+            # Old format: vertex arrays, same (j, i) order — transpose after averaging.
             Z = d['elevation']
             X = d['x']
             Y = d['y']
             Z_cc = 0.25 * (Z[:-1, :-1] + Z[:-1, 1:] + Z[1:, :-1] + Z[1:, 1:])
             X_cc = 0.25 * (X[:-1, :-1] + X[:-1, 1:] + X[1:, :-1] + X[1:, 1:])
             Y_cc = 0.25 * (Y[:-1, :-1] + Y[:-1, 1:] + Y[1:, :-1] + Y[1:, 1:])
-            dem = Z_cc[j_start:j_end, i_start:i_end].astype(np.float32)
-            x_cc_crop = X_cc[j_start:j_end, i_start:i_end]
-            y_cc_crop = Y_cc[j_start:j_end, i_start:i_end]
+            dem = Z_cc[j_start:j_end, i_start:i_end].T.astype(np.float32)
+            x_cc_crop = X_cc[j_start:j_end, i_start:i_end].T
+            y_cc_crop = Y_cc[j_start:j_end, i_start:i_end].T
         # Handle NaNs in cropped region
         if np.isnan(dem).any():
             from scipy.interpolate import griddata
@@ -316,11 +317,11 @@ def load_surface_maps(case_path, i_start, i_end, j_start, j_end):
         d = np.load(roughness_npz)
         if 'z0_cc' in d:
             z0_full = d['z0_cc']
-            roughness = z0_full[j_start:j_end, i_start:i_end].astype(np.float32)
+            roughness = z0_full[j_start:j_end, i_start:i_end].T.astype(np.float32)
         else:
             Z0 = d['z0']
             Z0_cc = 0.25 * (Z0[:-1, :-1] + Z0[:-1, 1:] + Z0[1:, :-1] + Z0[1:, 1:])
-            roughness = Z0_cc[j_start:j_end, i_start:i_end].astype(np.float32)
+            roughness = Z0_cc[j_start:j_end, i_start:i_end].T.astype(np.float32)
         # Handle NaNs
         if roughness is not None and np.isnan(roughness).any():
             roughness = np.nan_to_num(roughness, nan=0.03)  # default z0
